@@ -1,5 +1,5 @@
 /* ===================================================
-   DevSphere Studio — Main JavaScript
+   CyberNest — Main JavaScript
    =================================================== */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -132,61 +132,72 @@ document.addEventListener('DOMContentLoaded', function () {
     if (words.length) typeLoop();
   }
 
-  /* ---------- Particle Background (Canvas) ---------- */
+  /* ---------- Clay Ball Background (Canvas) ---------- */
   const canvas = document.getElementById('particle-canvas');
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
-    let particles = [];
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // [light, base, dark, shadow] tints for each clay colour
+    const palette = [
+      ['#d9d2ff', '#a99bff', '#7c6cf2', 'rgba(124,108,242,0.35)'],
+      ['#ffd0e2', '#ff9dc2', '#e8649a', 'rgba(255,127,174,0.35)'],
+      ['#c8f7e6', '#7fe0bd', '#3fb48a', 'rgba(79,209,165,0.35)'],
+      ['#d3ebff', '#8fc7fa', '#4a97e0', 'rgba(94,176,245,0.35)'],
+      ['#fff0bd', '#ffd36e', '#f0a830', 'rgba(255,191,77,0.38)']
+    ];
+    let balls = [];
 
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    function initParticles() {
-      const count = Math.min(70, Math.floor(window.innerWidth / 18));
-      particles = Array.from({ length: count }, () => ({
+    function initBalls() {
+      const count = Math.max(6, Math.min(14, Math.floor(window.innerWidth / 110)));
+      balls = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 1.8 + 0.6,
+        r: Math.random() * 28 + 16,
         vx: (Math.random() - 0.5) * 0.25,
         vy: (Math.random() - 0.5) * 0.25,
-        o: Math.random() * 0.5 + 0.2
+        c: palette[i % palette.length]
       }));
+    }
+    function drawBall(b) {
+      const [light, base, dark, shadow] = b.c;
+      ctx.save();
+      ctx.shadowColor = shadow;
+      ctx.shadowBlur = b.r * 0.9;
+      ctx.shadowOffsetX = b.r * 0.35;
+      ctx.shadowOffsetY = b.r * 0.35;
+      const g = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.4, b.r * 0.1, b.x, b.y, b.r);
+      g.addColorStop(0, light);
+      g.addColorStop(0.55, base);
+      g.addColorStop(1, dark);
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.restore();
+      // soft white highlight blob on top-left, like glossy clay
+      ctx.beginPath();
+      ctx.ellipse(b.x - b.r * 0.38, b.y - b.r * 0.42, b.r * 0.28, b.r * 0.18, -0.6, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.fill();
     }
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(94,234,212,${p.o})`;
-        ctx.fill();
+      balls.forEach(b => {
+        b.x += b.vx; b.y += b.vy;
+        if (b.x < b.r || b.x > canvas.width - b.r) b.vx *= -1;
+        if (b.y < b.r || b.y > canvas.height - b.r) b.vy *= -1;
+        drawBall(b);
       });
-      // connecting lines
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(56,189,248,${0.12 * (1 - dist / 120)})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.stroke();
-          }
-        }
-      }
       if (!prefersReduced) requestAnimationFrame(draw);
     }
     resize();
-    initParticles();
+    initBalls();
     draw();
-    window.addEventListener('resize', () => { resize(); initParticles(); });
+    window.addEventListener('resize', () => { resize(); initBalls(); if (prefersReduced) draw(); });
   }
 
   /* ---------- Testimonial Auto-Slide (Bootstrap Carousel) ---------- */
