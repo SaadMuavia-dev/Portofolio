@@ -281,7 +281,7 @@ a{text-decoration:none;color:inherit;}
 }
 @keyframes blobFloat{from{transform:translateY(0) scale(1);}to{transform:translateY(22px) scale(1.05);}}
 
-#heroCarousel{position:relative;width:100%;min-height:100vh;}
+#heroCarousel{position:relative;z-index:2;width:100%;min-height:100vh;}
 #heroCarousel .carousel-inner{min-height:100vh;}
 #heroCarousel .carousel-item{min-height:100vh;}
 #heroCarousel .carousel-item.active,
@@ -320,7 +320,7 @@ a{text-decoration:none;color:inherit;}
 }
 
 /* floating tech icons — clay bubbles */
-.floating-icons{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.floating-icons{position:absolute;inset:0;z-index:1;pointer-events:none;}
 .float-icon{
   position:absolute;width:62px;height:62px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;font-size:1.5rem;opacity:1;
@@ -332,7 +332,13 @@ a{text-decoration:none;color:inherit;}
 .float-icon:nth-child(5n+3){color:var(--mint);}
 .float-icon:nth-child(5n+4){color:var(--sky);}
 .float-icon:nth-child(5n+5){color:var(--sun);}
+.float-icon:nth-child(2),.float-icon:nth-child(5){display:none;}
 @keyframes floatY{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-24px) rotate(8deg);}}
+
+@media (max-width:991px){
+  #heroCarousel > .carousel-control-prev,
+  #heroCarousel > .carousel-control-next{display:none;}
+}
 
 .scroll-indicator{
   position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;
