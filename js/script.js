@@ -132,73 +132,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (words.length) typeLoop();
   }
 
-  /* ---------- Clay Ball Background (Canvas) ---------- */
+  /* Floating canvas bubbles are intentionally disabled. */
   const canvas = document.getElementById('particle-canvas');
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext('2d');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // [light, base, dark, shadow] tints for each clay colour
-    const palette = [
-      ['#d9d2ff', '#a99bff', '#7c6cf2', 'rgba(124,108,242,0.35)'],
-      ['#ffd0e2', '#ff9dc2', '#e8649a', 'rgba(255,127,174,0.35)'],
-      ['#c8f7e6', '#7fe0bd', '#3fb48a', 'rgba(79,209,165,0.35)'],
-      ['#d3ebff', '#8fc7fa', '#4a97e0', 'rgba(94,176,245,0.35)'],
-      ['#fff0bd', '#ffd36e', '#f0a830', 'rgba(255,191,77,0.38)']
-    ];
-    let balls = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    function initBalls() {
-      const count = Math.max(6, Math.min(14, Math.floor(window.innerWidth / 110)));
-      balls = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 28 + 16,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        c: palette[i % palette.length]
-      }));
-    }
-    function drawBall(b) {
-      const [light, base, dark, shadow] = b.c;
-      ctx.save();
-      ctx.shadowColor = shadow;
-      ctx.shadowBlur = b.r * 0.9;
-      ctx.shadowOffsetX = b.r * 0.35;
-      ctx.shadowOffsetY = b.r * 0.35;
-      const g = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.4, b.r * 0.1, b.x, b.y, b.r);
-      g.addColorStop(0, light);
-      g.addColorStop(0.55, base);
-      g.addColorStop(1, dark);
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.restore();
-      // soft white highlight blob on top-left, like glossy clay
-      ctx.beginPath();
-      ctx.ellipse(b.x - b.r * 0.38, b.y - b.r * 0.42, b.r * 0.28, b.r * 0.18, -0.6, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.55)';
-      ctx.fill();
-    }
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      balls.forEach(b => {
-        b.x += b.vx; b.y += b.vy;
-        if (b.x < b.r || b.x > canvas.width - b.r) b.vx *= -1;
-        if (b.y < b.r || b.y > canvas.height - b.r) b.vy *= -1;
-        drawBall(b);
-      });
-      if (!prefersReduced) requestAnimationFrame(draw);
-    }
-    resize();
-    initBalls();
-    draw();
-    window.addEventListener('resize', () => { resize(); initBalls(); if (prefersReduced) draw(); });
-  }
+  if (canvas) canvas.remove();
 
   /* ---------- Testimonial Auto-Slide (Bootstrap Carousel) ---------- */
   const testimonialCarouselEl = document.getElementById('testimonialCarousel');
@@ -216,17 +152,36 @@ document.addEventListener('DOMContentLoaded', function () {
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.classList.add('was-validated');
+        return;
+      }
+
       const btn = contactForm.querySelector('button[type="submit"]');
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i>Sending...';
+      const sendLabel = btn.querySelector('.btn-send-label');
+      const loadingLabel = btn.querySelector('.btn-send-loading');
+      const formStatus = document.getElementById('formStatus');
+
+      if (sendLabel) sendLabel.classList.add('d-none');
+      if (loadingLabel) loadingLabel.classList.remove('d-none');
       btn.disabled = true;
+
       setTimeout(() => {
-        const successBox = document.getElementById('formSuccess');
-        if (successBox) successBox.classList.remove('d-none');
         contactForm.reset();
-        btn.innerHTML = originalText;
+        contactForm.classList.remove('was-validated');
+        if (sendLabel) sendLabel.classList.remove('d-none');
+        if (loadingLabel) loadingLabel.classList.add('d-none');
         btn.disabled = false;
-        setTimeout(() => successBox && successBox.classList.add('d-none'), 5000);
+
+        if (formStatus) {
+          formStatus.textContent = 'Message sent successfully. Thank you for contacting us!';
+          formStatus.className = 'form-status form-status-success show';
+          setTimeout(() => {
+            formStatus.className = 'form-status';
+            formStatus.textContent = '';
+          }, 5000);
+        }
       }, 1200);
     });
   }
