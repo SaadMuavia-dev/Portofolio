@@ -1554,5 +1554,81 @@ a.btn-outline-glow:hover,
   box-shadow:0 10px 24px rgba(232,106,90,.34),inset 0 1px 0 rgba(255,255,255,.35);
 }
 
+/* Farmevo and TICER organization cards */
+#farmevo .farmevo-logo-wrap,
+#ticer .farmevo-logo-wrap{
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+
+#farmevo .farmevo-logo-wrap:hover{
+  transform:translateY(-6px) rotate(-1deg);
+  border-color:rgba(255,133,76,.55);
+  box-shadow:0 18px 38px rgba(255,133,76,.20);
+}
+
+#ticer .farmevo-logo-wrap:hover{
+  transform:translateY(-6px) rotate(1deg);
+  border-color:rgba(49,87,213,.45);
+  box-shadow:0 18px 38px rgba(49,87,213,.18);
+}
+
+.cert-social-row a,
+.social-fixed-bar a{
+  transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+
+.cert-social-row a:focus-visible,
+.social-fixed-bar a:focus-visible,
+.farmevo-logo-wrap:focus-visible,
+.cert-card-logo:focus-visible{
+  outline:3px solid rgba(49,87,213,.32);
+  outline-offset:4px;
+}
+
+.cert-social-row a[aria-label*="LinkedIn"]:hover,
+.cert-social-row a[aria-label*="LinkedIn"]:focus-visible{
+  background:#0a66c2;
+  border-color:#55a4e8;
+  color:#fff;
+  box-shadow:0 10px 24px rgba(10,102,194,.38),0 0 16px rgba(85,164,232,.22);
+  transform:translateY(-4px) scale(1.10);
+}
+
+.cert-social-row a[aria-label*="YouTube"]:hover,
+.cert-social-row a[aria-label*="YouTube"]:focus-visible{
+  background:#ff0000;
+  border-color:#ff6868;
+  color:#fff;
+  box-shadow:0 10px 24px rgba(255,0,0,.32),0 0 16px rgba(255,104,104,.20);
+  transform:translateY(-4px) scale(1.10);
+}
+
+.cert-social-row a[aria-label*="Facebook"]:hover,
+.cert-social-row a[aria-label*="Facebook"]:focus-visible{
+  background:#1877f2;
+  border-color:#75aef7;
+  color:#fff;
+  box-shadow:0 10px 24px rgba(24,119,242,.32),0 0 16px rgba(117,174,247,.20);
+  transform:translateY(-4px) scale(1.10);
+}
+
+.cert-social-row a[aria-label*="Instagram"]:hover,
+.cert-social-row a[aria-label*="Instagram"]:focus-visible{
+  background:linear-gradient(145deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+  border-color:#fa7e1e;
+  color:#fff;
+  box-shadow:0 10px 24px rgba(214,41,118,.30),0 0 16px rgba(250,126,30,.18);
+  transform:translateY(-4px) scale(1.10);
+}
+
+.cert-social-row a[aria-label*="Website"]:hover,
+.cert-social-row a[aria-label*="Website"]:focus-visible{
+  background:#3157d5;
+  border-color:#8fa7f3;
+  color:#fff;
+  box-shadow:0 10px 24px rgba(49,87,213,.32),0 0 16px rgba(143,167,243,.20);
+  transform:translateY(-4px) scale(1.10);
+}
+
 .project-links .live:hover,
 .project-links .code:hover{transform:translateX(7px) scale(1.06);}
