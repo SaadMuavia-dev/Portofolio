@@ -1541,3 +1541,18 @@ p{color:var(--ink-soft);}
   .profile-frame{min-height:380px;}
   .glass{border-radius:18px;}
 }
+
+/* Match linked buttons to the social sidebar hover treatment. */
+a.btn-glow:hover,
+a.btn-outline-glow:hover,
+.project-links a:hover,
+.cta-clay a.btn-cta-clay:hover{
+  transform:translateX(7px) scale(1.06);
+  color:#fff!important;
+  background:linear-gradient(145deg,#f38c78,#e86a5a);
+  border-color:transparent;
+  box-shadow:0 10px 24px rgba(232,106,90,.34),inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.project-links .live:hover,
+.project-links .code:hover{transform:translateX(7px) scale(1.06);}
