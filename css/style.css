@@ -515,6 +515,7 @@ a{text-decoration:none;color:inherit;}
 .connect-icon.whatsapp{background:linear-gradient(145deg,#7ef0a4,#25c25f);--ts:rgba(37,194,95,.45);--tsd:rgba(10,110,50,.35);}
 .connect-icon.linkedin{background:linear-gradient(145deg,#6fb4ff,#1a6fd1);--ts:rgba(26,111,209,.45);--tsd:rgba(8,50,120,.38);}
 .connect-icon.github{background:linear-gradient(145deg,#8a85a8,#4a4468);--ts:rgba(74,68,104,.5);--tsd:rgba(20,15,45,.45);}
+.connect-icon.youtube{background:linear-gradient(145deg,#ff6868,#e00000);--ts:rgba(255,0,0,.45);--tsd:rgba(130,10,10,.38);}
 .connect-icon.facebook{background:linear-gradient(145deg,#7aa8ff,#2c63e0);--ts:rgba(44,99,224,.45);--tsd:rgba(10,40,130,.38);}
 .connect-icon.instagram{background:linear-gradient(145deg,#ffb36b,#e0388f);--ts:rgba(224,56,143,.45);--tsd:rgba(120,10,70,.38);}
 .connect-icon.gmail{background:linear-gradient(145deg,#ff9d93,#e5453a);--ts:rgba(229,69,58,.45);--tsd:rgba(130,20,15,.38);}
@@ -598,6 +599,12 @@ a{text-decoration:none;color:inherit;}
   color:#fff;
   box-shadow:0 10px 24px rgba(10,102,194,.38),0 0 16px rgba(85,164,232,.24);
 }
+.footer-social a[href*="youtube"]:hover{
+  background:linear-gradient(145deg,#ff6868,#ff0000);
+  border-color:#ff6868;
+  color:#fff;
+  box-shadow:0 10px 24px rgba(255,0,0,.34),0 0 16px rgba(255,104,104,.22);
+}
 .footer-social a[href*="whatsapp"]:hover,
 .footer-social a[href*="wa.me"]:hover{
   background:linear-gradient(145deg,#78df9d,#25d366);
@@ -636,6 +643,7 @@ a{text-decoration:none;color:inherit;}
 .social-fixed-bar a.whatsapp:hover{background:linear-gradient(145deg,#7ef0a4,#25c25f);box-shadow:7px 7px 15px rgba(37,194,95,.5),inset -4px -4px 8px rgba(10,110,50,.35),inset 4px 4px 8px rgba(255,255,255,.55);}
 .social-fixed-bar a.linkedin:hover{background:linear-gradient(145deg,#6fb4ff,#1a6fd1);box-shadow:7px 7px 15px rgba(26,111,209,.5),inset -4px -4px 8px rgba(8,50,120,.38),inset 4px 4px 8px rgba(255,255,255,.55);}
 .social-fixed-bar a.github:hover{background:linear-gradient(145deg,#8a85a8,#4a4468);box-shadow:7px 7px 15px rgba(74,68,104,.5),inset -4px -4px 8px rgba(20,15,45,.45),inset 4px 4px 8px rgba(255,255,255,.4);}
+.social-fixed-bar a.youtube:hover{background:linear-gradient(145deg,#ff6868,#ff0000);box-shadow:7px 7px 15px rgba(255,0,0,.5),inset -4px -4px 8px rgba(130,10,10,.38),inset 4px 4px 8px rgba(255,255,255,.55);}
 .social-fixed-bar a.phone:hover{background:linear-gradient(145deg,#9ff0d3,#4fd1a5);box-shadow:7px 7px 15px rgba(79,209,165,.5),inset -4px -4px 8px rgba(20,120,90,.35),inset 4px 4px 8px rgba(255,255,255,.55);}
 
 .scroll-top-fixed{
