@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const testimonialCarouselEl = document.getElementById('testimonialCarousel');
   if (testimonialCarouselEl && window.bootstrap) {
     new bootstrap.Carousel(testimonialCarouselEl, {
-      interval: 2000,
+      interval: 4500,
       pause: 'hover',
       ride: 'carousel',
       wrap: true
@@ -196,11 +196,11 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- Lazy-load images already handled via loading="lazy" attribute ---------- */
 
 });
-/* ---------- Hero Carousel Auto-Slide (2s) ---------- */
+/* ---------- Hero Carousel Auto-Slide ---------- */
 const heroCarouselEl = document.getElementById('heroCarousel');
 if (heroCarouselEl && window.bootstrap) {
   new bootstrap.Carousel(heroCarouselEl, {
-    interval: 4000,
+    interval: 6000,
     pause: 'hover',
     ride: 'carousel',
     wrap: true
